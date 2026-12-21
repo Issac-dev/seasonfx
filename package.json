@@ -1,0 +1,48 @@
+
+{
+  "name": "seasonfx",
+  "version": "1.0.0",
+  "description": "A framework-agnostic seasonal decoration library for websites.",
+  "type": "module",
+  "browser": "./plugin-dist/seasonfx.min.js",
+  "unpkg": "./plugin-dist/seasonfx.min.js",
+  "jsdelivr": "./plugin-dist/seasonfx.min.js",
+  "files": [
+    "plugin-dist/seasonfx.min.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "build:plugin": "vite build --config vite.config.lib.js",
+    "prepublishOnly": "npm run build:plugin"
+  },
+  "keywords": [
+    "seasonfx",
+    "seasonal",
+    "website-effects",
+    "christmas",
+    "javascript",
+    "decorations"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "lucide-react": "^1.94.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/devtools": "^0.9.2",
+    "@vitejs/devtools-rolldown": "^0.9.2",
+    "@vitejs/devtools-vite": "^0.9.2",
+    "@vitejs/plugin-react": "^6.3.1",
+    "oxlint": "^1.97.0",
+    "terser": "^5.51.4",
+    "vite": "^8.4.3"
+  }
+}
