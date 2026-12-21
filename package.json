@@ -4,6 +4,14 @@
   "version": "1.0.0",
   "description": "A framework-agnostic seasonal decoration library for websites.",
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Issac-dev/seasonfx.git"
+  },
+  "homepage": "https://github.com/Issac-dev/seasonfx#readme",
+  "bugs": {
+    "url": "https://github.com/Issac-dev/seasonfx/issues"
+  },
   "browser": "./plugin-dist/seasonfx.min.js",
   "unpkg": "./plugin-dist/seasonfx.min.js",
   "jsdelivr": "./plugin-dist/seasonfx.min.js",
@@ -29,11 +37,6 @@
     "decorations"
   ],
   "license": "MIT",
-  "dependencies": {
-    "lucide-react": "^1.94.0",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
-  },
   "devDependencies": {
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
