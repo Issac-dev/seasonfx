@@ -32,14 +32,14 @@ function mountSnow(root) {
 
   if (prefersReducedMotion()) return;
 
-  for (let i = 0; i < 18; i++) {
+  for (let i = 0; i < 34; i++) {
     const flake = document.createElement("span");
     const depth = Math.random();
 
     flake.className = "sfx-snowflake";
     flake.textContent = "❄";
 
-    flake.style.left = `${Math.random() < 0.5 ? Math.random() * 12 : 88 + Math.random() * 12}%`;
+    flake.style.left = `${Math.random() < 0.5 ? Math.random() * 16 : 84 + Math.random() * 16}%`;
     flake.style.fontSize = `${7 + depth * 13}px`;
     flake.style.opacity = `${0.2 + depth * 0.55}`;
     flake.style.animationDuration = `${8 + Math.random() * 13}s`;
@@ -53,6 +53,19 @@ function mountSnow(root) {
     snowContainer.appendChild(flake);
   }
 
+  for (let i = 0; i < 0; i++) {
+    const puff = document.createElement("span");
+
+    puff.className = "sfx-snow-puff";
+    puff.style.left = `${8 + Math.random() * 84}%`;
+
+    puff.style.setProperty(
+      "--sfx-puff-delay",
+      `${Math.random() * 0.7}s`
+    );
+
+    snowbank.appendChild(puff);
+  }
 }
 
 // ==========================================
@@ -173,7 +186,7 @@ function mountParticles(root) {
     const size = 2 + Math.random() * 3;
 
     particle.className = "sfx-particle";
-    particle.style.left = `${Math.random() < 0.5 ? Math.random() * 8 : 92 + Math.random() * 8}%`;
+    particle.style.left = `${Math.random() < 0.5 ? Math.random() * 12 : 88 + Math.random() * 12}%`;
     particle.style.top = `${Math.random() * 100}%`;
     particle.style.width = `${size}px`;
     particle.style.height = `${size}px`;
