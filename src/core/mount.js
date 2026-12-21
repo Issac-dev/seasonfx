@@ -1,5 +1,12 @@
-
+﻿
 import * as christmas from "../themes/christmas";
+import * as easter from "../themes/easter";
+import * as ramadan from "../themes/ramadan";
+import * as halloween from "../themes/halloween";
+import * as nigeriaIndependence from "../themes/nigeria-independence";
+import * as usaIndependence from "../themes/usa-independence";
+import * as nigeriaElection from "../themes/nigeria-election";
+import * as uefaChampionsLeague from "../themes/uefa-champions-league";
 
 import { createContainer } from "./utils";
 import {
@@ -9,7 +16,14 @@ import {
 } from "./cleanup";
 
 const themes = {
-  christmas
+  christmas,
+  easter,
+  ramadan,
+  halloween,
+  "nigeria-independence": nigeriaIndependence,
+  "usa-independence": usaIndependence,
+  "nigeria-election": nigeriaElection,
+  "uefa-champions-league": uefaChampionsLeague
 };
 
 const mountedThemes = new Map();
@@ -178,3 +192,5 @@ export function mountThemes(config) {
 
 // Backward-compatible export for existing imports.
 export const mountTheme = mountThemes;
+
+

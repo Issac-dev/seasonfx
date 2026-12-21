@@ -1,0 +1,13 @@
+﻿.sfx-halloween { --sfx-theme:#f17b3a; }
+.sfx-halloween .sfx-art { position:absolute; width:min(58vmin,520px); height:min(58vmin,520px); left:50%; top:50%; transform:translate(-50%,-50%); opacity:.22; filter:drop-shadow(0 0 30px rgba(241,123,58,.25)); animation:sfx-halloween-halo 34s linear infinite; }
+.sfx-halloween .sfx-piece { position:absolute; left:var(--x); top:var(--y); z-index:2; color:#f17b3a; font:500 var(--size)/1 system-ui,sans-serif; opacity:0; text-shadow:0 0 18px rgba(241,123,58,.25); animation:sfx-halloween-float 13s cubic-bezier(.2,.65,.3,1) var(--delay) infinite; will-change:transform,opacity; }
+.sfx-halloween .sfx-piece:nth-child(3n) { animation-name:sfx-halloween-sway; animation-duration:17s; }
+.sfx-halloween .sfx-piece:nth-child(4n) { filter:drop-shadow(0 0 8px rgba(241,123,58,.25)); }
+.sfx-halloween .sfx-piece--fireworks, .sfx-halloween .sfx-piece--rosette, .sfx-halloween .sfx-piece--ballot, .sfx-halloween .sfx-piece--orbit { font-size:calc(var(--size) * 1.5); }
+.sfx-halloween.sfx-still .sfx-piece { animation:none; opacity:.66; }
+.sfx-halloween.sfx-still .sfx-piece:nth-child(n+5) { display:none; }
+@keyframes sfx-halloween-float { 0% { transform:translate3d(0,18px,0) rotate(-18deg) scale(.72); opacity:0; } 18%,72% { opacity:.78; } 100% { transform:translate3d(18px,-38px,0) rotate(22deg) scale(1.08); opacity:0; } }
+@keyframes sfx-halloween-sway { 0%,100% { transform:translate3d(-12px,8px,0) rotate(-12deg); opacity:.18; } 50% { transform:translate3d(16px,-18px,0) rotate(14deg); opacity:.85; } }
+@keyframes sfx-halloween-halo { to { transform:translate(-50%,-50%) rotate(360deg); } }
+@media (max-width:600px) { .sfx-halloween .sfx-art { width:76vw; height:76vw; } }
+@media (prefers-reduced-motion:reduce) { .sfx-halloween .sfx-art,.sfx-halloween .sfx-piece { animation:none !important; } .sfx-halloween .sfx-piece { opacity:.55; } }
