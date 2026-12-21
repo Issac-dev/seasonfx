@@ -40,8 +40,8 @@ const css = `
 .sfx-scene--usa-independence .confetti i:nth-child(3n){background:#e85d6b}
 .sfx-scene--uefa-champions-league{background:radial-gradient(ellipse at 50% 45%,#123e79,#06142e 68%,#030a1a)}
 .sfx-scene--uefa-champions-league .ring{position:absolute;left:50%;top:50%;width:min(62vmin,590px);aspect-ratio:1;border:1px solid #8ecaff77;border-radius:50%;transform:translate(-50%,-50%) rotateX(68deg);animation:orbit 17s linear infinite}
-.sfx-scene--uefa-champions-league .ring:nth-child(2){width:min(44vmin,420px);border-style:dashed;animation-duration:12s;animation-direction:reverse}
-.sfx-scene--uefa-champions-league .ring:nth-child(3){width:min(76vmin,720px);opacity:.4;animation-duration:25s}
+.sfx-scene--uefa-champions-league .ring--1{width:min(44vmin,420px);border-style:dashed;animation-duration:12s;animation-direction:reverse}
+.sfx-scene--uefa-champions-league .ring--2{width:min(76vmin,720px);opacity:.4;animation-duration:25s}
 .sfx-scene--uefa-champions-league .ring i{position:absolute;left:50%;top:-8px;width:15px;height:15px;border-radius:50%;background:#fff;box-shadow:0 0 22px 8px #62baff}
 .sfx-scene--uefa-champions-league .comet{position:absolute;left:-20%;top:var(--y);width:160px;height:2px;background:linear-gradient(90deg,transparent,#fff,#8bd0ff,transparent);filter:drop-shadow(0 0 7px #70bfff);transform:rotate(-28deg);animation:comet-flight 7s linear var(--delay) infinite}
 .sfx-scene--uefa-champions-league .star{position:absolute;left:var(--x);top:var(--y);width:5px;height:5px;border-radius:50%;background:#e8f7ff;box-shadow:0 0 12px #7ec9ff;animation:star-twinkle 3s ease-in-out var(--delay) infinite}
@@ -63,7 +63,7 @@ const css = `
 @keyframes orbit{to{rotate:360deg}}
 @keyframes comet-flight{0%{transform:translate(-10vw,0) rotate(-28deg);opacity:0}12%{opacity:1}100%{transform:translate(130vw,30vh) rotate(-28deg);opacity:0}}
 @keyframes star-twinkle{50%{opacity:.2;transform:scale(1.8)}}
-.sfx-still *{animation:none!important}
+.sfx-still .sfx-scene *{animation:none!important}
 @media(prefers-reduced-motion:reduce){.sfx-scene *{animation:none!important}}
 @media(max-width:600px){.sfx-scene--usa-independence .flag{width:76vw;height:43vw}.sfx-scene--nigeria-independence .ribbon{width:5px}}
 `;
@@ -101,7 +101,7 @@ const make=(type,root,effects)=>{
   if(effects.includes("stars")||effects.includes("sparkle")){const f=add("confetti");many(f,"",30,(n,i)=>{n.className="star";n.style.setProperty("--x",(i*29%100)+"%");n.style.setProperty("--y",(i*17%90)+"%");n.style.setProperty("--delay",(-i*.3)+"s")})}
  }else if(type==="uefa-champions-league"){
   if(effects.includes("halo"))add("halo");
-  if(effects.includes("orbit"))for(let i=0;i<3;i++){const r=add("ring");add("i",r)}
+  if(effects.includes("orbit"))for(let i=0;i<3;i++){const r=add("ring ring--"+i);add("i",r)}
   if(effects.includes("comet"))for(let i=0;i<3;i++){const c=add("comet");c.style.setProperty("--y",(18+i*27)+"%");c.style.setProperty("--delay",(-i*2)+"s")}
   if(effects.includes("stars")||effects.includes("sparkle"))many(stage,"star",32,(n,i)=>{n.style.setProperty("--x",(i*23%100)+"%");n.style.setProperty("--y",(i*31%90)+"%");n.style.setProperty("--delay",(-i*.4)+"s")});
  }
