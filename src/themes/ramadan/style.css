@@ -1,2 +1,198 @@
-﻿.sfx-ramadan .sfx-art{position:absolute;width:clamp(150px,24vw,300px);height:auto;right:5vw;top:4vh;left:auto;transform:none;opacity:.82;transform-origin:50% 0;animation:ramadan-lantern-sway 5s ease-in-out infinite;filter:drop-shadow(0 12px 24px rgba(217,189,121,.28))}
-.sfx-ramadan .sfx-art:after{content:""}.sfx-ramadan .sfx-piece{left:var(--x);top:var(--y);color:#f1d98c;animation:ramadan-night-drift 12s ease-in-out var(--delay) infinite}.sfx-ramadan .sfx-piece:nth-child(3n){animation-name:ramadan-star-twinkle;animation-duration:3s}.sfx-ramadan .sfx-piece--lanterns{color:#f4d17a;text-shadow:0 0 20px #e8bd58}.sfx-ramadan.sfx-still .sfx-art{animation:none}@keyframes ramadan-lantern-sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}@keyframes ramadan-night-drift{0%,100%{transform:translateY(8px) scale(.85);opacity:.12}50%{transform:translateY(-22px) scale(1.08);opacity:.8}}@keyframes ramadan-star-twinkle{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:.9;transform:scale(1.3)}}@media(prefers-reduced-motion:reduce){.sfx-ramadan *{animation:none!important}}
+/* ==========================================
+   SEASONFX — RAMADAN THEME
+   A calm night-sky palette with warm lantern light.
+   ========================================== */
+
+.sfx-ramadan,
+.sfx-ramadan * {
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+.sfx-ramadan {
+  color: #f8e9bd;
+  overflow: hidden;
+}
+
+/* Warm ambient light */
+.sfx-ramadan .sfx-ramadan-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 4%, rgba(239, 190, 91, 0.17), transparent 34%),
+    radial-gradient(ellipse at 14% 22%, rgba(211, 157, 75, 0.11), transparent 28%),
+    radial-gradient(ellipse at 88% 30%, rgba(211, 157, 75, 0.1), transparent 26%);
+  opacity: 0.9;
+}
+
+/* Hanging lanterns */
+.sfx-ramadan .sfx-ramadan-lanterns {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.sfx-ramadan .sfx-ramadan-lantern {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: 34px;
+  height: 76px;
+  transform: translateX(-50%) scale(var(--scale));
+  transform-origin: top center;
+  animation: sfx-ramadan-sway 6s ease-in-out var(--delay) infinite;
+}
+
+.sfx-ramadan .sfx-ramadan-lantern::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -100vh;
+  height: calc(100vh + 4px);
+  border-left: 1px solid rgba(225, 199, 137, 0.52);
+}
+
+.sfx-ramadan .sfx-ramadan-lantern::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  width: 25px;
+  height: 47px;
+  transform: translateX(-50%);
+  border: 1px solid rgba(246, 218, 157, 0.9);
+  border-radius: 9px 9px 7px 7px;
+  background:
+    linear-gradient(90deg, rgba(112, 70, 34, 0.8), rgba(255, 211, 116, 0.92) 48%, rgba(112, 70, 34, 0.8)),
+    #c18a43;
+  box-shadow:
+    0 0 10px rgba(245, 190, 91, 0.55),
+    0 0 28px rgba(245, 190, 91, 0.28),
+    inset 0 0 8px rgba(255, 244, 204, 0.65);
+  clip-path: polygon(18% 0, 82% 0, 100% 18%, 88% 82%, 50% 100%, 12% 82%, 0 18%);
+}
+
+.sfx-ramadan .sfx-ramadan-lantern__light {
+  position: absolute;
+  z-index: 1;
+  top: 24px;
+  left: 50%;
+  width: 7px;
+  height: 18px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: #fff2bd;
+  box-shadow: 0 0 8px 4px rgba(255, 218, 133, 0.72), 0 0 25px 10px rgba(255, 191, 83, 0.35);
+}
+
+/* Crescent artwork */
+.sfx-ramadan .sfx-ramadan-crescent {
+  position: absolute;
+  top: 7%;
+  right: 7%;
+  display: block;
+  width: clamp(130px, 20vw, 250px);
+  height: auto;
+  opacity: 0.82;
+  filter: drop-shadow(0 8px 24px rgba(226, 188, 105, 0.2));
+  animation: sfx-ramadan-float 8s ease-in-out infinite;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Distant stars */
+.sfx-ramadan .sfx-ramadan-stars {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.sfx-ramadan .sfx-ramadan-star {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  color: #f8e8b5;
+  font-size: var(--size);
+  line-height: 1;
+  opacity: 0.55;
+  text-shadow: 0 0 9px rgba(255, 225, 153, 0.55);
+  animation: sfx-ramadan-twinkle var(--duration) ease-in-out var(--delay) infinite;
+}
+
+/* Subtle mosque-inspired arch silhouettes */
+.sfx-ramadan .sfx-ramadan-arches {
+  position: absolute;
+  inset: auto 0 0;
+  height: min(34vh, 250px);
+  overflow: hidden;
+  opacity: 0.34;
+}
+
+.sfx-ramadan .sfx-ramadan-arch {
+  position: absolute;
+  bottom: -42%;
+  left: calc(12% + var(--arch-index) * 32%);
+  width: min(31vw, 340px);
+  height: 125%;
+  border: 1px solid rgba(231, 200, 137, 0.72);
+  border-bottom: 0;
+  border-radius: 50% 50% 0 0 / 38% 38% 0 0;
+  box-shadow: inset 0 12px 30px rgba(224, 185, 112, 0.05);
+}
+
+.sfx-ramadan .sfx-ramadan-arch:nth-child(2) {
+  bottom: -52%;
+  height: 112%;
+  opacity: 0.65;
+}
+
+.sfx-ramadan .sfx-ramadan-arch:nth-child(3) {
+  bottom: -46%;
+  height: 120%;
+  opacity: 0.8;
+}
+
+/* Motion */
+@keyframes sfx-ramadan-sway {
+  0%, 100% { rotate: -3deg; }
+  50% { rotate: 3deg; }
+}
+
+@keyframes sfx-ramadan-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+@keyframes sfx-ramadan-twinkle {
+  0%, 100% { opacity: 0.22; transform: scale(0.8); }
+  50% { opacity: 0.95; transform: scale(1.18); }
+}
+
+/* Small screens */
+@media (max-width: 600px) {
+  .sfx-ramadan .sfx-ramadan-lantern {
+    scale: 0.78;
+  }
+
+  .sfx-ramadan .sfx-ramadan-crescent {
+    top: 13%;
+    right: 3%;
+    width: clamp(110px, 32vw, 170px);
+  }
+
+  .sfx-ramadan .sfx-ramadan-arches {
+    height: 22vh;
+  }
+}
+
+/* Respect reduced-motion preferences */
+.sfx-ramadan.sfx-still .sfx-ramadan-lantern,
+.sfx-ramadan.sfx-still .sfx-ramadan-crescent,
+.sfx-ramadan.sfx-still .sfx-ramadan-star,
+@media (prefers-reduced-motion: reduce) {
+  .sfx-ramadan .sfx-ramadan-lantern,
+  .sfx-ramadan .sfx-ramadan-crescent,
+  .sfx-ramadan .sfx-ramadan-star {
+    animation: none !important;
+  }
+}
