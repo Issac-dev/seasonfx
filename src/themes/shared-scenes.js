@@ -81,7 +81,9 @@ const make=(type,root,effects)=>{
  }else if(type==="easter"){
   if(effects.includes("cross")){add("sun");add("cross")}
   if(effects.includes("eggs")){add("basket");for(let i=0;i<5;i++){const n=add("egg");n.style.setProperty("--x",(25+i*10)+"%");n.style.setProperty("--delay",(-i*.5)+"s")}}
-  if(effects.includes("ribbons")){for(let i=0;i<2;i++)add("ribbon")}\n  if(effects.includes("spring-sparkle"))many(stage,"sparkle",22,(n,i)=>{n.style.setProperty("--x",(i*31%100)+"%");n.style.setProperty("--y",(i*19%85)+"%");n.style.setProperty("--delay",(-i*.4)+"s")});\n  if(effects.includes("petals"))many(stage,"petal",18,(n,i)=>{n.style.setProperty("--x",(i*17%100)+"%");n.style.setProperty("--speed",(9+i%7)+"s");n.style.setProperty("--delay",(-i*.8)+"s")});
+  if(effects.includes("ribbons")){for(let i=0;i<2;i++)add("ribbon")}
+  if(effects.includes("spring-sparkle"))many(stage,"sparkle",22,(n,i)=>{n.style.setProperty("--x",(i*31%100)+"%");n.style.setProperty("--y",(i*19%85)+"%");n.style.setProperty("--delay",(-i*.4)+"s")});
+  if(effects.includes("petals"))many(stage,"petal",18,(n,i)=>{n.style.setProperty("--x",(i*17%100)+"%");n.style.setProperty("--speed",(9+i%7)+"s");n.style.setProperty("--delay",(-i*.8)+"s")});
  }else if(type==="nigeria-independence"){
   if(effects.includes("ribbons")){const f=add("flag-waves");for(let i=0;i<3;i++)add("i",f)}
   if(effects.includes("rosette")){const f=add("fireworks");for(let i=0;i<4;i++){const b=add("firework",f);b.style.setProperty("--x",(15+i*23)+"%");b.style.setProperty("--y",(18+(i%2)*22)+"%");b.style.setProperty("--delay",(-i*.7)+"s");many(b,"",12,(n,j)=>n.style.setProperty("--angle",(j*30)+"deg"))}}
