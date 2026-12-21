@@ -197,3 +197,14 @@
     animation: none !important;
   }
 }
+
+/* Transparent, edge-mounted Ramadan decoration only. */
+.sfx-ramadan .sfx-ramadan-glow { display: none !important; }
+.sfx-ramadan .sfx-ramadan-arches { display: none !important; }
+.sfx-ramadan .sfx-ramadan-lantern::before { top: -24px !important; height: 32px !important; }
+.sfx-ramadan .sfx-ramadan-crescent {
+  top: 2% !important; right: 2% !important;
+  width: clamp(54px, 7vw, 88px) !important;
+  opacity: .72 !important;
+}
+.sfx-ramadan .sfx-ramadan-star { opacity: .32; font-size: 10px !important; }
