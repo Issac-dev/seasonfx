@@ -438,3 +438,20 @@
     transform: scaleY(0.7);
   }
 }
+
+/* Perimeter-only decoration: never place a snowbank or large sleigh over content. */
+.sfx-snowbank { display: none !important; }
+.sfx-snow-container { inset: 0; }
+.sfx-snowflake { opacity: .28 !important; font-size: 10px !important; }
+.sfx-sleigh {
+  top: 2% !important;
+  left: auto !important;
+  right: 2% !important;
+  width: 105px !important;
+  max-width: 22vw !important;
+  animation: sfx-sleigh-edge-drift 7s ease-in-out infinite alternate !important;
+}
+@keyframes sfx-sleigh-edge-drift {
+  from { transform: translateY(0) rotate(-2deg); }
+  to { transform: translateY(7px) rotate(2deg); }
+}
