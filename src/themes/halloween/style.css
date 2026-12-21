@@ -1,31 +1,12 @@
-.sfx-halloween{--sfx-accent:#ff8a45;--sfx-deep:#171525;position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.sfx-halloween *{box-sizing:border-box;pointer-events:none}
-.sfx-halloween__art{position:absolute;left:50%;top:50%;width:min(58vmin,520px);height:min(58vmin,520px);object-fit:contain;transform:translate(-50%,-50%);opacity:.3;filter:drop-shadow(0 0 34px rgba(255,138,69,.26));animation:sfx-halloween-art-turn 90s linear infinite}
-.sfx-halloween__field{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,rgba(255,138,69,.26),transparent 58%);mask-image:linear-gradient(to bottom,transparent 0%,#000 12%,#000 88%,transparent 100%)}
-.sfx-halloween__piece{position:absolute;left:var(--x);top:var(--y);display:block;color:#ff8a45;font:600 var(--size)/1 system-ui,sans-serif;opacity:0;text-shadow:0 0 18px rgba(255,138,69,.26);animation:sfx-halloween-drift 13s ease-in-out var(--delay) infinite;will-change:transform,opacity;user-select:none}
-.sfx-halloween__piece:nth-child(3n){animation-name:sfx-halloween-twinkle;animation-duration:5.5s}
-.sfx-halloween__piece:nth-child(4n){filter:drop-shadow(0 0 9px rgba(255,138,69,.26))}
-.sfx-halloween__piece--moon{font-size:clamp(54px,10vw,130px);opacity:.2!important;text-shadow:0 0 44px rgba(255,138,69,.26)}
-.sfx-halloween__piece--bats{letter-spacing:10px}.sfx-halloween__piece--embers{color:#ffc16b!important}.sfx-halloween__piece--web{font-size:clamp(30px,5vw,70px)}.sfx-halloween__piece--mist{filter:blur(1px);opacity:.3!important}
-@keyframes sfx-halloween-drift{0%{transform:translate3d(0,22px,0) rotate(-18deg) scale(.72);opacity:0}18%,72%{opacity:.78}100%{transform:translate3d(var(--drift),-48px,0) rotate(22deg) scale(1.12);opacity:0}}
-@keyframes sfx-halloween-twinkle{0%,100%{transform:scale(.72) rotate(-12deg);opacity:.2}50%{transform:scale(1.18) rotate(14deg);opacity:.9}}
-@keyframes sfx-halloween-art-turn{to{transform:translate(-50%,-50%) rotate(360deg)}}
-.sfx-halloween.sfx-still .sfx-halloween__art,.sfx-halloween.sfx-still .sfx-halloween__piece{animation:none!important}
-.sfx-halloween.sfx-still .sfx-halloween__piece{opacity:.55}
-@media(max-width:600px){.sfx-halloween__art{width:78vw;height:78vw}.sfx-halloween__piece{font-size:calc(var(--size)*.82)}}
-@media(prefers-reduced-motion:reduce){.sfx-halloween__art,.sfx-halloween__piece{animation:none!important}.sfx-halloween__piece{opacity:.5}}
-
-/* Ambient motion layer: slow parallax, orbit rings and soft light breathing. */
-.sfx-halloween__art{animation:sfx-halloween-art-float 11s ease-in-out infinite!important;transform-origin:center}
-.sfx-halloween__field::before,.sfx-halloween__field::after{content:"";position:absolute;left:50%;top:50%;width:min(78vmin,760px);aspect-ratio:1;border:1px solid color-mix(in srgb,var(--sfx-accent) 20%,transparent);border-radius:50%;transform:translate(-50%,-50%);opacity:.42;animation:sfx-halloween-orbit 24s linear infinite}
-.sfx-halloween__field::after{width:min(58vmin,560px);border-style:dashed;opacity:.25;animation-duration:34s;animation-direction:reverse}
-.sfx-halloween__field{animation:sfx-halloween-light 9s ease-in-out infinite alternate}
-.sfx-halloween__piece:nth-child(5n+1){animation-name:sfx-halloween-rise;animation-duration:16s}
-.sfx-halloween__piece:nth-child(5n+2){animation-duration:9s}
-.sfx-halloween__piece:nth-child(5n+4){animation-name:sfx-halloween-spark;animation-duration:4.2s}
-@keyframes sfx-halloween-art-float{0%,100%{transform:translate(-50%,-50%) scale(.97)}50%{transform:translate(-50%,calc(-50% - 13px)) scale(1.025)}}
-@keyframes sfx-halloween-orbit{from{rotate:0deg;scale:.92}50%{scale:1.04}to{rotate:360deg;scale:.92}}
-@keyframes sfx-halloween-light{from{filter:brightness(.92)}to{filter:brightness(1.12)}}
-@keyframes sfx-halloween-rise{0%{transform:translate3d(0,26px,0) rotate(-25deg) scale(.7);opacity:0}20%,68%{opacity:.86}100%{transform:translate3d(var(--drift),-65px,0) rotate(28deg) scale(1.18);opacity:0}}
-@keyframes sfx-halloween-spark{0%,100%{transform:scale(.55) rotate(0);opacity:.12}50%{transform:scale(1.45) rotate(38deg);opacity:.95}}
-@media(prefers-reduced-motion:reduce){.sfx-halloween__field,.sfx-halloween__field::before,.sfx-halloween__field::after{animation:none!important}.sfx-halloween__field::before,.sfx-halloween__field::after{display:none}}
+.sfx-halloween{--sfx-accent:#ff8a45;position:absolute;inset:0;overflow:hidden;background:linear-gradient(180deg,rgba(14,12,28,.18),rgba(14,12,28,.42));pointer-events:none}
+.sfx-halloween *{box-sizing:border-box;pointer-events:none}.sfx-halloween__stage{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse at 72% 26%,rgba(255,128,64,.12),transparent 28%)}
+.sfx-halloween__moon{position:absolute;width:clamp(92px,16vw,190px);aspect-ratio:1;border-radius:50%;right:13%;top:12%;background:radial-gradient(circle at 35% 32%,#fff0bd,#ffb35c 55%,#a64b36);box-shadow:0 0 35px #ff994c88,0 0 110px #ff7b3444;animation:h-moon 8s ease-in-out infinite}
+.sfx-halloween__moon-cut{position:absolute;width:90%;height:90%;border-radius:50%;background:#151326;left:31%;top:-12%;box-shadow:-8px 4px 24px #15132688}
+.sfx-halloween__fog{position:absolute;width:75vw;height:15vh;left:-10%;bottom:20%;border-radius:50%;background:linear-gradient(90deg,transparent,#9b83a344,transparent);filter:blur(24px);animation:h-fog 17s ease-in-out infinite alternate}.sfx-halloween__fog--1{bottom:34%;left:35%;animation-duration:23s}.sfx-halloween__fog--2{bottom:10%;left:5%;animation-duration:19s}
+.sfx-halloween__web{position:absolute;width:170px;height:170px;opacity:.42;border:1px solid #c9b8d288;border-radius:50%;clip-path:polygon(0 0,100% 0,100% 100%,0 100%);background:repeating-conic-gradient(from 0deg at 0 0,transparent 0 14deg,#d8c8df88 14.5deg 15deg,transparent 15.5deg 45deg);mask:radial-gradient(circle at 0 0,transparent 0 12px,#000 13px)}.sfx-halloween__web--0{left:0;top:0}.sfx-halloween__web--1{right:0;top:0;transform:rotate(90deg)}.sfx-halloween__web--2{left:0;bottom:0;transform:rotate(-90deg)}.sfx-halloween__web--3{right:0;bottom:0;transform:rotate(180deg)}
+.sfx-halloween__flock{position:absolute;inset:20% -20% auto;display:flex;justify-content:space-around;animation:h-flock 22s linear infinite}.sfx-halloween__bat{font-size:clamp(20px,3vw,38px);color:#090914;text-shadow:0 3px 7px #000;animation:h-wing .55s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.1s)}
+.sfx-halloween__embers{position:absolute;inset:0}.sfx-halloween__ember{position:absolute;left:var(--x);bottom:4%;width:3px;height:3px;border-radius:50%;background:#ffb45d;box-shadow:0 0 12px 3px #ff7b4b;animation:h-ember calc(4s + var(--i)*.1s) linear var(--delay) infinite}
+.sfx-halloween__skyline{position:absolute;bottom:-2px;left:0;width:100%;height:23%;background:linear-gradient(180deg,#21192b,#0c0b18);clip-path:polygon(0 42%,8% 30%,14% 44%,22% 15%,28% 46%,38% 35%,45% 53%,54% 22%,62% 47%,72% 30%,80% 48%,89% 18%,100% 42%,100% 100%,0 100%)}
+.sfx-halloween__spire{position:absolute;bottom:75%;width:2px;height:50px;background:#0c0b18;left:calc(var(--n,1)*10%)}.sfx-halloween__spire:nth-child(2n){height:78px}
+@keyframes h-moon{50%{transform:translateY(-12px);box-shadow:0 0 55px #ff994caa,0 0 130px #ff7b3466}}@keyframes h-fog{to{transform:translateX(18vw) scaleX(1.2);opacity:.35}}@keyframes h-flock{to{transform:translateX(-45vw)}}@keyframes h-wing{to{transform:rotate(12deg) scaleY(.65)}}@keyframes h-ember{0%{transform:translateY(0) scale(.5);opacity:0}15%{opacity:1}100%{transform:translateY(calc(-1 * var(--rise))) translateX(24px);opacity:0}}
+.sfx-halloween.sfx-still *{animation:none!important}.sfx-halloween.sfx-still .sfx-halloween__ember{opacity:.5}@media(prefers-reduced-motion:reduce){.sfx-halloween *{animation:none!important}}
