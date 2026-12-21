@@ -1,30 +1,8 @@
-.sfx-easter{--sfx-accent:#d99ab5;--sfx-deep:#fdf7f1;position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.sfx-easter *{box-sizing:border-box;pointer-events:none}
-.sfx-easter__art{position:absolute;left:50%;top:50%;width:min(58vmin,520px);height:min(58vmin,520px);object-fit:contain;transform:translate(-50%,-50%);opacity:.48;filter:drop-shadow(0 0 34px rgba(217,154,181,.25));animation:sfx-easter-art-turn 90s linear infinite}
-.sfx-easter__field{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,rgba(217,154,181,.25),transparent 58%);mask-image:linear-gradient(to bottom,transparent 0%,#000 12%,#000 88%,transparent 100%)}
-.sfx-easter__piece{position:absolute;left:var(--x);top:var(--y);display:block;color:#d99ab5;font:600 var(--size)/1 system-ui,sans-serif;opacity:0;text-shadow:0 0 18px rgba(217,154,181,.25);animation:sfx-easter-drift 15s ease-in-out var(--delay) infinite;will-change:transform,opacity;user-select:none}
-.sfx-easter__piece:nth-child(3n){animation-name:sfx-easter-twinkle;animation-duration:5.5s}
-.sfx-easter__piece:nth-child(4n){filter:drop-shadow(0 0 9px rgba(217,154,181,.25))}
-.sfx-easter__piece--cross{font-size:clamp(34px,6vw,76px);color:#fff!important;text-shadow:0 3px 20px rgba(194,153,168,.35)}.sfx-easter__piece--eggs{font-size:clamp(28px,4vw,54px);color:#d99ab5!important}.sfx-easter__piece--petals{color:#f0b5c8!important}.sfx-easter__piece--ribbons{color:#b6cfae!important}
-@keyframes sfx-easter-drift{0%{transform:translate3d(0,22px,0) rotate(-18deg) scale(.72);opacity:0}18%,72%{opacity:.78}100%{transform:translate3d(var(--drift),-48px,0) rotate(22deg) scale(1.12);opacity:0}}
-@keyframes sfx-easter-twinkle{0%,100%{transform:scale(.72) rotate(-12deg);opacity:.2}50%{transform:scale(1.18) rotate(14deg);opacity:.9}}
-@keyframes sfx-easter-art-turn{to{transform:translate(-50%,-50%) rotate(360deg)}}
-.sfx-easter.sfx-still .sfx-easter__art,.sfx-easter.sfx-still .sfx-easter__piece{animation:none!important}
-.sfx-easter.sfx-still .sfx-easter__piece{opacity:.55}
-@media(max-width:600px){.sfx-easter__art{width:78vw;height:78vw}.sfx-easter__piece{font-size:calc(var(--size)*.82)}}
-@media(prefers-reduced-motion:reduce){.sfx-easter__art,.sfx-easter__piece{animation:none!important}.sfx-easter__piece{opacity:.5}}
-
-/* Ambient motion layer: slow parallax, orbit rings and soft light breathing. */
-.sfx-easter__art{animation:sfx-easter-art-float 11s ease-in-out infinite!important;transform-origin:center}
-.sfx-easter__field::before,.sfx-easter__field::after{content:"";position:absolute;left:50%;top:50%;width:min(78vmin,760px);aspect-ratio:1;border:1px solid color-mix(in srgb,var(--sfx-accent) 20%,transparent);border-radius:50%;transform:translate(-50%,-50%);opacity:.42;animation:sfx-easter-orbit 24s linear infinite}
-.sfx-easter__field::after{width:min(58vmin,560px);border-style:dashed;opacity:.25;animation-duration:34s;animation-direction:reverse}
-.sfx-easter__field{animation:sfx-easter-light 9s ease-in-out infinite alternate}
-.sfx-easter__piece:nth-child(5n+1){animation-name:sfx-easter-rise;animation-duration:16s}
-.sfx-easter__piece:nth-child(5n+2){animation-duration:9s}
-.sfx-easter__piece:nth-child(5n+4){animation-name:sfx-easter-spark;animation-duration:4.2s}
-@keyframes sfx-easter-art-float{0%,100%{transform:translate(-50%,-50%) scale(.97)}50%{transform:translate(-50%,calc(-50% - 13px)) scale(1.025)}}
-@keyframes sfx-easter-orbit{from{rotate:0deg;scale:.92}50%{scale:1.04}to{rotate:360deg;scale:.92}}
-@keyframes sfx-easter-light{from{filter:brightness(.92)}to{filter:brightness(1.12)}}
-@keyframes sfx-easter-rise{0%{transform:translate3d(0,26px,0) rotate(-25deg) scale(.7);opacity:0}20%,68%{opacity:.86}100%{transform:translate3d(var(--drift),-65px,0) rotate(28deg) scale(1.18);opacity:0}}
-@keyframes sfx-easter-spark{0%,100%{transform:scale(.55) rotate(0);opacity:.12}50%{transform:scale(1.45) rotate(38deg);opacity:.95}}
-@media(prefers-reduced-motion:reduce){.sfx-easter__field,.sfx-easter__field::before,.sfx-easter__field::after{animation:none!important}.sfx-easter__field::before,.sfx-easter__field::after{display:none}}
+.sfx-easter{position:absolute;inset:0;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,#d9efff22,#fff0d955)}.sfx-easter *{box-sizing:border-box;pointer-events:none}.sfx-easter__stage{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 90%,#b4dba766,transparent 55%)}
+.sfx-easter__sunrise{position:absolute;left:50%;top:10%;width:clamp(150px,25vw,290px);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,#fff9df,#f7c9a7 70%,#e8a9a0);box-shadow:0 0 80px #ffd8b988;animation:e-sun 8s ease-in-out infinite}.sfx-easter__cross-v,.sfx-easter__cross-h{position:absolute;background:#fffaf0;border-radius:8px;box-shadow:0 4px 18px #b7837b55}.sfx-easter__cross-v{height:56%;width:10%;left:45%;top:20%}.sfx-easter__cross-h{height:10%;width:40%;left:30%;top:36%}
+.sfx-easter__basket{position:absolute;bottom:12%;left:50%;transform:translateX(-50%);width:min(58vw,440px);height:34%;border-radius:0 0 45% 45%;background:repeating-linear-gradient(0deg,#b77c52 0 9px,#d49a68 10px 16px);border:7px solid #a96d48;box-shadow:0 20px 35px #87644a33;animation:e-basket 7s ease-in-out infinite}
+.sfx-easter__egg{position:absolute;bottom:70%;left:calc(7% + var(--i)*18%);width:clamp(34px,6vw,70px);height:clamp(48px,8vw,100px);border-radius:50% 50% 45% 45%;background:linear-gradient(90deg,#f8b7c7,#fff1bd 55%,#a9d8c3);box-shadow:inset -9px -5px 0 #b37b5933;transform:rotate(calc(var(--i)*12deg - 24deg));animation:e-egg 3.5s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.4s)}.sfx-easter__egg:nth-child(2n){background:repeating-linear-gradient(0deg,#a9c8ed 0 9px,#fff1bd 10px 18px)}
+.sfx-easter__garden{position:absolute;inset:0}.sfx-easter__petal{position:absolute;left:var(--x);bottom:-8%;width:13px;height:22px;border-radius:100% 0 100% 0;background:#f3a9c2;animation:e-petal 12s linear var(--delay) infinite}.sfx-easter__petal:nth-child(3n){background:#ffe29b}.sfx-easter__ribbon{position:absolute;top:0;left:12%;height:120%;width:8px;background:#f3a9c2aa;border-radius:50%;transform:rotate(24deg);animation:e-ribbon 9s ease-in-out infinite alternate}.sfx-easter__ribbon--1{left:82%;background:#a6cdb5aa;transform:rotate(-22deg)}.sfx-easter__ribbon--2{left:50%;background:#f2d18aaa;transform:rotate(8deg)}
+.sfx-easter__sparkles{position:absolute;inset:0}.sfx-easter__spark{position:absolute;left:var(--x);top:var(--y);width:6px;height:6px;background:#fff;border-radius:50%;box-shadow:0 0 15px 4px #fff8c8;animation:e-twinkle 2.6s ease-in-out var(--delay) infinite}
+@keyframes e-sun{50%{transform:translate(-50%,-10px);filter:brightness(1.1)}}@keyframes e-basket{50%{transform:translate(-50%,-8px)}}@keyframes e-egg{to{transform:translateY(-9px) rotate(calc(var(--i)*12deg - 18deg))}}@keyframes e-petal{0%{transform:translateY(0) rotate(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-115vh) translateX(55px) rotate(540deg);opacity:0}}@keyframes e-ribbon{to{transform:translateX(22px) rotate(34deg)}}@keyframes e-twinkle{50%{transform:scale(1.8);opacity:.35}}
+.sfx-easter.sfx-still *{animation:none!important}@media(prefers-reduced-motion:reduce){.sfx-easter *{animation:none!important}}
