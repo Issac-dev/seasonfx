@@ -1,55 +1,13 @@
 import css from "./style.css?inline";
 import { prefersReducedMotion } from "../../core/utils";
-import motif from "./assets/motif.svg";
-
-export const all = ["ballot","ribbons","confetti","civic-stars","pulse"];
-export const supportedEffects = all;
-// Election dates vary; keep this civic theme manually selectable rather than tied to a fixed date.
-
-const symbols = ["▤","〰","✦","✧","◎"];
-
-function addArt(root) {
-  const art = document.createElement("img");
-  art.className = "sfx-nigeria-election__art";
-  art.src = motif;
-  art.alt = "";
-  art.draggable = false;
-  art.setAttribute("aria-hidden", "true");
-  root.appendChild(art);
-}
-
-function addDecorations(root, effects) {
-  const layer = document.createElement("div");
-  layer.className = "sfx-nigeria-election__field";
-  layer.setAttribute("aria-hidden", "true");
-
-  const reduced = prefersReducedMotion();
-  const count = reduced ? 8 : 22;
-
-  for (let index = 0; index < count; index++) {
-    const effect = effects[index % effects.length];
-    if (!effect) continue;
-
-    const item = document.createElement("span");
-    item.className = "sfx-nigeria-election__piece sfx-nigeria-election__piece--" + effect;
-    item.textContent = symbols[all.indexOf(effect)] || "✦";
-    item.style.setProperty("--x", ((index * 43 + 7) % 94 + 2) + "%");
-    item.style.setProperty("--y", ((index * 29 + 5) % 84 + 4) + "%");
-    item.style.setProperty("--delay", (index * -0.73) + "s");
-    item.style.setProperty("--size", (12 + (index % 5) * 7) + "px");
-    item.style.setProperty("--drift", ((index % 2 ? 1 : -1) * (12 + index % 4 * 5)) + "px");
-    layer.appendChild(item);
-  }
-
-  root.appendChild(layer);
-}
-
-export function mount({ root, effects = all }) {
-  const style = document.createElement("style");
-  style.textContent = css;
-  root.appendChild(style);
-
-  if (prefersReducedMotion()) root.classList.add("sfx-still");
-  addArt(root);
-  addDecorations(root, effects.filter((effect) => all.includes(effect)));
+export const all=["ballot","ribbons","confetti","civic-stars","pulse"];
+export const supportedEffects=all;
+const el=(t,c,p,txt)=>{const n=document.createElement(t);n.className=c;if(txt)n.textContent=txt;if(p)p.appendChild(n);return n;};
+export function mount({root,effects=all}){
+ const st=el("style","",root);st.textContent=css;const stage=el("div","sfx-nigeria-election__stage",root);stage.setAttribute("aria-hidden","true");if(prefersReducedMotion())root.classList.add("sfx-still");
+ if(effects.includes("ballot")){const card=el("div","sfx-nigeria-election__ballot",stage);el("div","sfx-nigeria-election__paper",card);el("div","sfx-nigeria-election__check",card);el("div","sfx-nigeria-election__box",stage);el("div","sfx-nigeria-election__slot",stage);}
+ if(effects.includes("ribbons")){for(let i=0;i<2;i++)el("i","sfx-nigeria-election__ribbon sfx-nigeria-election__ribbon--"+i,stage);}
+ if(effects.includes("confetti")){const c=el("div","sfx-nigeria-election__confetti",stage);for(let i=0;i<32;i++){const p=el("i","sfx-nigeria-election__confetto",c);p.style.setProperty("--x",(i*31%100)+"%");p.style.setProperty("--delay",(-i*.37)+"s");}}
+ if(effects.includes("civic-stars")){const s=el("div","sfx-nigeria-election__stars",stage);for(let i=0;i<16;i++){const p=el("i","sfx-nigeria-election__star",s);p.style.setProperty("--x",(i*19%100)+"%");p.style.setProperty("--y",(i*29%75+8)+"%");}}
+ if(effects.includes("pulse"))el("div","sfx-nigeria-election__pulse",stage);
 }
