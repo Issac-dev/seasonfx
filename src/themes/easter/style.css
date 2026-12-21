@@ -1,9 +1,15 @@
-﻿.sfx-easter { --sfx-theme:#d9a7b7; }
-.sfx-easter .sfx-art { position:absolute; width:min(58vmin,520px); height:min(58vmin,520px); left:50%; top:50%; transform:translate(-50%,-50%); opacity:.62; filter:drop-shadow(0 0 30px rgba(233,169,187,.2)); animation:sfx-easter-halo 44s linear infinite; }
-.sfx-easter .sfx-piece { position:absolute; left:var(--x); top:var(--y); z-index:2; color:#f0d7ad; font:500 var(--size)/1 system-ui,sans-serif; opacity:0; text-shadow:0 0 18px rgba(240,215,173,.35); animation:sfx-easter-float 14s ease-in-out var(--delay) infinite; }
-.sfx-easter .sfx-piece--eggs { color:#c88fa4; }
-.sfx-easter .sfx-piece--cross { color:#fff7e9; }
-.sfx-easter.sfx-still .sfx-piece { animation:none; opacity:.68; }
-@keyframes sfx-easter-float { 0% { transform:translateY(18px) rotate(-15deg) scale(.8); opacity:0; } 20%,75% { opacity:.78; } 100% { transform:translateY(-36px) rotate(20deg) scale(1.1); opacity:0; } }
-@keyframes sfx-easter-halo { to { transform:translate(-50%,-50%) rotate(360deg); } }
-@media (prefers-reduced-motion:reduce) { .sfx-easter .sfx-art,.sfx-easter .sfx-piece { animation:none !important; } .sfx-easter .sfx-piece { opacity:.55; } }
+.sfx-easter{--sfx-accent:#d99ab5;--sfx-deep:#fdf7f1;position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.sfx-easter *{box-sizing:border-box;pointer-events:none}
+.sfx-easter__art{position:absolute;left:50%;top:50%;width:min(58vmin,520px);height:min(58vmin,520px);object-fit:contain;transform:translate(-50%,-50%);opacity:.48;filter:drop-shadow(0 0 34px rgba(217,154,181,.25));animation:sfx-easter-art-turn 90s linear infinite}
+.sfx-easter__field{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,rgba(217,154,181,.25),transparent 58%);mask-image:linear-gradient(to bottom,transparent 0%,#000 12%,#000 88%,transparent 100%)}
+.sfx-easter__piece{position:absolute;left:var(--x);top:var(--y);display:block;color:#d99ab5;font:600 var(--size)/1 system-ui,sans-serif;opacity:0;text-shadow:0 0 18px rgba(217,154,181,.25);animation:sfx-easter-drift 15s ease-in-out var(--delay) infinite;will-change:transform,opacity;user-select:none}
+.sfx-easter__piece:nth-child(3n){animation-name:sfx-easter-twinkle;animation-duration:5.5s}
+.sfx-easter__piece:nth-child(4n){filter:drop-shadow(0 0 9px rgba(217,154,181,.25))}
+.sfx-easter__piece--cross{font-size:clamp(34px,6vw,76px);color:#fff!important;text-shadow:0 3px 20px rgba(194,153,168,.35)}.sfx-easter__piece--eggs{font-size:clamp(28px,4vw,54px);color:#d99ab5!important}.sfx-easter__piece--petals{color:#f0b5c8!important}.sfx-easter__piece--ribbons{color:#b6cfae!important}
+@keyframes sfx-easter-drift{0%{transform:translate3d(0,22px,0) rotate(-18deg) scale(.72);opacity:0}18%,72%{opacity:.78}100%{transform:translate3d(var(--drift),-48px,0) rotate(22deg) scale(1.12);opacity:0}}
+@keyframes sfx-easter-twinkle{0%,100%{transform:scale(.72) rotate(-12deg);opacity:.2}50%{transform:scale(1.18) rotate(14deg);opacity:.9}}
+@keyframes sfx-easter-art-turn{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.sfx-easter.sfx-still .sfx-easter__art,.sfx-easter.sfx-still .sfx-easter__piece{animation:none!important}
+.sfx-easter.sfx-still .sfx-easter__piece{opacity:.55}
+@media(max-width:600px){.sfx-easter__art{width:78vw;height:78vw}.sfx-easter__piece{font-size:calc(var(--size)*.82)}}
+@media(prefers-reduced-motion:reduce){.sfx-easter__art,.sfx-easter__piece{animation:none!important}.sfx-easter__piece{opacity:.5}}
