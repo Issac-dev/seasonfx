@@ -13,3 +13,18 @@
 .sfx-easter.sfx-still .sfx-easter__piece{opacity:.55}
 @media(max-width:600px){.sfx-easter__art{width:78vw;height:78vw}.sfx-easter__piece{font-size:calc(var(--size)*.82)}}
 @media(prefers-reduced-motion:reduce){.sfx-easter__art,.sfx-easter__piece{animation:none!important}.sfx-easter__piece{opacity:.5}}
+
+/* Ambient motion layer: slow parallax, orbit rings and soft light breathing. */
+.sfx-easter__art{animation:sfx-easter-art-float 11s ease-in-out infinite!important;transform-origin:center}
+.sfx-easter__field::before,.sfx-easter__field::after{content:"";position:absolute;left:50%;top:50%;width:min(78vmin,760px);aspect-ratio:1;border:1px solid color-mix(in srgb,var(--sfx-accent) 20%,transparent);border-radius:50%;transform:translate(-50%,-50%);opacity:.42;animation:sfx-easter-orbit 24s linear infinite}
+.sfx-easter__field::after{width:min(58vmin,560px);border-style:dashed;opacity:.25;animation-duration:34s;animation-direction:reverse}
+.sfx-easter__field{animation:sfx-easter-light 9s ease-in-out infinite alternate}
+.sfx-easter__piece:nth-child(5n+1){animation-name:sfx-easter-rise;animation-duration:16s}
+.sfx-easter__piece:nth-child(5n+2){animation-duration:9s}
+.sfx-easter__piece:nth-child(5n+4){animation-name:sfx-easter-spark;animation-duration:4.2s}
+@keyframes sfx-easter-art-float{0%,100%{transform:translate(-50%,-50%) scale(.97)}50%{transform:translate(-50%,calc(-50% - 13px)) scale(1.025)}}
+@keyframes sfx-easter-orbit{from{rotate:0deg;scale:.92}50%{scale:1.04}to{rotate:360deg;scale:.92}}
+@keyframes sfx-easter-light{from{filter:brightness(.92)}to{filter:brightness(1.12)}}
+@keyframes sfx-easter-rise{0%{transform:translate3d(0,26px,0) rotate(-25deg) scale(.7);opacity:0}20%,68%{opacity:.86}100%{transform:translate3d(var(--drift),-65px,0) rotate(28deg) scale(1.18);opacity:0}}
+@keyframes sfx-easter-spark{0%,100%{transform:scale(.55) rotate(0);opacity:.12}50%{transform:scale(1.45) rotate(38deg);opacity:.95}}
+@media(prefers-reduced-motion:reduce){.sfx-easter__field,.sfx-easter__field::before,.sfx-easter__field::after{animation:none!important}.sfx-easter__field::before,.sfx-easter__field::after{display:none}}
