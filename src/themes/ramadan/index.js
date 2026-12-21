@@ -25,9 +25,8 @@ function addLayer(root, className) {
 function mountLanterns(root) {
   const layer = addLayer(root, "sfx-ramadan-lanterns");
   const positions = [
-    { x: "14%", y: "7%", scale: "0.78", delay: "-1.2s" },
-    { x: "50%", y: "2%", scale: "1", delay: "-2.8s" },
-    { x: "86%", y: "8%", scale: "0.7", delay: "-0.4s" }
+    { x: "5%", y: "0%", scale: "0.58", delay: "-1.2s" },
+    { x: "94%", y: "0%", scale: "0.58", delay: "-0.4s" }
   ];
 
   positions.forEach((position, index) => {
@@ -59,14 +58,14 @@ function mountCrescent(root) {
 function mountStars(root) {
   const layer = addLayer(root, "sfx-ramadan-stars");
   const symbols = ["✦", "✧", "·", "✦", "⋆"];
-  const count = prefersReducedMotion() ? 10 : 24;
+  const count = prefersReducedMotion() ? 6 : 12;
 
   for (let index = 0; index < count; index++) {
     const star = document.createElement("span");
     star.className = "sfx-ramadan-star";
     star.textContent = symbols[index % symbols.length];
-    star.style.setProperty("--x", `${(index * 41 + 8) % 96}%`);
-    star.style.setProperty("--y", `${(index * 29 + 11) % 88}%`);
+    star.style.setProperty("--x", `${index % 2 ? 94 : 2}%`);
+    star.style.setProperty("--y", `${(index * 17 + 5) % 82}%`);
     star.style.setProperty("--size", `${8 + (index % 4) * 4}px`);
     star.style.setProperty("--delay", `${(index % 7) * -0.65}s`);
     star.style.setProperty("--duration", `${2.8 + (index % 5) * 0.7}s`);
