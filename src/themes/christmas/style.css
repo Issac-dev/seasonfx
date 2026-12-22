@@ -441,3 +441,40 @@
 
 /* Snow remains atmospheric; no opaque snowbank over page content. */
 .sfx-snowbank { display:none !important; }
+
+
+/* ==========================================
+   9. CHRISTMAS TREE SILHOUETTES
+   ========================================== */
+.sfx-tree-layer { position:absolute; inset:0; overflow:hidden; pointer-events:none; }
+.sfx-tree { position:absolute; bottom:-22px; width:clamp(112px, 18vw, 235px); height:auto; transform-origin:bottom center; filter:drop-shadow(0 8px 12px rgba(7,35,24,.2)); animation:sfx-tree-sway 6s ease-in-out infinite; }
+.sfx-tree--left { left:clamp(-52px, -1vw, 0px); }
+.sfx-tree--right { right:clamp(-55px, -1vw, 0px); width:clamp(125px, 20vw, 260px); animation-delay:-2.5s; }
+@keyframes sfx-tree-sway { 0%,100% { transform:rotate(-1deg) translateY(0); } 50% { transform:rotate(1deg) translateY(-5px); } }
+
+/* ==========================================
+   10. SNOWMAN
+   ========================================== */
+.sfx-snowman { position:absolute; left:clamp(54px, 13vw, 190px); bottom:-10px; width:clamp(92px, 12vw, 160px); transform-origin:bottom center; filter:drop-shadow(0 8px 12px rgba(20,55,75,.16)); animation:sfx-snowman-bob 4.5s ease-in-out infinite; }
+.sfx-snowman svg { display:block; width:100%; height:auto; }
+@keyframes sfx-snowman-bob { 0%,100% { transform:rotate(-2deg) translateY(0); } 50% { transform:rotate(2deg) translateY(-7px); } }
+
+/* ==========================================
+   11. GIFT BOXES
+   ========================================== */
+.sfx-present-layer { position:absolute; inset:0; overflow:hidden; pointer-events:none; }
+.sfx-present { position:absolute; bottom:clamp(4px, 2vh, 22px); width:clamp(54px, 7vw, 92px); height:auto; filter:drop-shadow(0 7px 9px rgba(20,35,25,.2)); animation:sfx-gift-bounce 3.8s ease-in-out infinite; }
+.sfx-present--one { left:clamp(8px, 3vw, 42px); }
+.sfx-present--two { right:clamp(18px, 5vw, 70px); width:clamp(52px, 6vw, 82px); animation-delay:-1.2s; }
+.sfx-present--three { right:clamp(82px, 11vw, 150px); width:clamp(43px, 5vw, 68px); animation-delay:-2.1s; }
+@keyframes sfx-gift-bounce { 0%,100% { transform:translateY(0) rotate(-2deg); } 50% { transform:translateY(-9px) rotate(2deg); } }
+
+@media (max-width:600px) {
+  .sfx-tree { width:clamp(94px, 27vw, 145px); }
+  .sfx-tree--right { width:clamp(105px, 29vw, 155px); }
+  .sfx-snowman { left:clamp(30px, 15vw, 82px); width:clamp(76px, 19vw, 108px); }
+  .sfx-present--three { display:none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sfx-tree,.sfx-snowman,.sfx-present { animation:none !important; }
+}
