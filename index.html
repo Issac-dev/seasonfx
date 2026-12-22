@@ -373,14 +373,59 @@
       font-size: 12px;
     }
 
-    .generate-button {
+    .generator-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
       flex-shrink: 0;
+    }
+
+    .generate-button,
+    .preview-button {
+      min-height: 48px;
+      padding: 0 19px;
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      transition: .2s;
+    }
+
+    .generate-button {
       background: var(--orange);
       color: white;
       border: 2px solid var(--orange);
-      padding: 15px 22px;
-      font-size: 12px;
-      font-weight: 900;
+    }
+
+    .preview-button {
+      background: transparent;
+      color: white;
+      border: 2px solid rgba(255,255,255,.75);
+    }
+
+    .preview-button:hover:not(:disabled) {
+      color: var(--dark);
+      background: white;
+      border-color: white;
+    }
+
+    .preview-button[aria-pressed="true"] {
+      color: var(--dark);
+      background: white;
+      border-color: white;
+    }
+
+    .preview-button:disabled {
+      cursor: not-allowed;
+      opacity: .4;
+    }
+
+    .preview-status {
+      display: block;
+      margin-top: 5px;
+      color: #b8d3e8;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .5px;
       text-transform: uppercase;
     }
 
@@ -683,8 +728,17 @@
         max-width: 150px;
       }
 
-      .generate-button {
-        padding: 12px;
+      .generator-actions {
+        width: 100%;
+      }
+
+      .generator-actions button {
+        flex: 1;
+        padding: 12px 8px;
+      }
+
+      .sticky-generator {
+        flex-wrap: wrap;
       }
     }
   </style>
@@ -720,7 +774,7 @@
     <div class="hero-actions">
       <a class="button button-orange" href="#themes">Choose your season</a>
       <a class="button button-outline"
-         href="https://github.com/YOUR_USERNAME/seasonfx"
+         href="https://github.com/Issac-dev/seasonfx"
          target="_blank" rel="noreferrer">Explore GitHub</a>
     </div>
   </div>
@@ -761,11 +815,20 @@
       <div>
         <strong>Ready to generate?</strong>
         <small id="stickySelection">Select your themes above.</small>
+        <span class="preview-status" id="previewStatus" aria-live="polite">
+          Preview is off
+        </span>
       </div>
 
-      <button class="generate-button" id="generateButton">
-        Generate script
-      </button>
+      <div class="generator-actions">
+        <button class="preview-button" id="previewButton" type="button" disabled
+                aria-pressed="false">
+          Preview
+        </button>
+        <button class="generate-button" id="generateButton" type="button">
+          Generate script
+        </button>
+      </div>
     </div>
   </section>
 
