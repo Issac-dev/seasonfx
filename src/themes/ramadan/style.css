@@ -1,2 +1,45 @@
-﻿.sfx-ramadan .sfx-art{position:absolute;width:clamp(150px,24vw,300px);height:auto;right:5vw;top:4vh;left:auto;transform:none;opacity:.82;transform-origin:50% 0;animation:ramadan-lantern-sway 5s ease-in-out infinite;filter:drop-shadow(0 12px 24px rgba(217,189,121,.28))}
-.sfx-ramadan .sfx-art:after{content:""}.sfx-ramadan .sfx-piece{left:var(--x);top:var(--y);color:#f1d98c;animation:ramadan-night-drift 12s ease-in-out var(--delay) infinite}.sfx-ramadan .sfx-piece:nth-child(3n){animation-name:ramadan-star-twinkle;animation-duration:3s}.sfx-ramadan .sfx-piece--lanterns{color:#f4d17a;text-shadow:0 0 20px #e8bd58}.sfx-ramadan.sfx-still .sfx-art{animation:none}@keyframes ramadan-lantern-sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}@keyframes ramadan-night-drift{0%,100%{transform:translateY(8px) scale(.85);opacity:.12}50%{transform:translateY(-22px) scale(1.08);opacity:.8}}@keyframes ramadan-star-twinkle{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:.9;transform:scale(1.3)}}@media(prefers-reduced-motion:reduce){.sfx-ramadan *{animation:none!important}}
+.sfx-ramadan { color-scheme: normal; }
+.sfx-ramadan .sfx-art {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  opacity: .98;
+  pointer-events: none;
+  transform-origin: 50% 0;
+  animation: sfx-ramadan-night-glow 12s ease-in-out infinite;
+}
+.sfx-ramadan-star {
+  position: absolute;
+  z-index: 2;
+  left: var(--x);
+  top: var(--y);
+  color: #f5df9d;
+  font: 500 var(--size)/1 Georgia, serif;
+  text-shadow: 0 0 9px rgba(246, 218, 143, .9), 0 0 22px rgba(224, 176, 83, .55);
+  opacity: .22;
+  animation: sfx-ramadan-twinkle 4.8s ease-in-out var(--delay) infinite;
+  pointer-events: none;
+}
+.sfx-ramadan.sfx-still .sfx-art,
+.sfx-ramadan.sfx-still .sfx-ramadan-star { animation: none !important; }
+.sfx-ramadan.sfx-still .sfx-ramadan-star { opacity: .62; }
+@keyframes sfx-ramadan-night-glow {
+  0%, 100% { filter: drop-shadow(0 0 10px rgba(232, 194, 111, .12)); }
+  50% { filter: drop-shadow(0 0 22px rgba(232, 194, 111, .28)); }
+}
+@keyframes sfx-ramadan-twinkle {
+  0%, 100% { opacity: .2; transform: scale(.72) rotate(-10deg); }
+  50% { opacity: .95; transform: scale(1.18) rotate(12deg); }
+}
+@media (max-width: 640px) {
+  .sfx-ramadan .sfx-art { object-fit: cover; object-position: center; }
+  .sfx-ramadan-star { font-size: calc(var(--size) * .8); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sfx-ramadan .sfx-art,
+  .sfx-ramadan .sfx-ramadan-star { animation: none !important; }
+  .sfx-ramadan .sfx-ramadan-star { opacity: .6; }
+}
