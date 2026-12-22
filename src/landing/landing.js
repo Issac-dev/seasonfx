@@ -1,3 +1,5 @@
+import packageJson from "../../package.json";
+
 const themeModules = import.meta.glob("../themes/*/index.js");
 
 const themeNames = Object.keys(themeModules)
@@ -10,6 +12,7 @@ const themeNames = Object.keys(themeModules)
 
 const themeGrid = document.getElementById("themeGrid");
 const versionInput = document.getElementById("packageVersion");
+versionInput.value = packageJson.version;
 const generatedCode = document.getElementById("generatedCode");
 
 const selectedThemeNames = document.getElementById("selectedThemeNames");
@@ -183,7 +186,7 @@ function generateCode() {
     return;
   }
 
-  const version = versionInput.value.trim();
+  const version = packageJson.version;
 
   if (!/^\d+\.\d+\.\d+(?:-[\w.-]+)?$/.test(version)) {
     generatedCode.textContent =
@@ -326,7 +329,6 @@ previewButton.addEventListener("click", () => {
   renderPreview();
 });
 
-versionInput.addEventListener("input", generateCode);
 
 copyButton.addEventListener("click", async () => {
   const code = generatedCode.textContent;
