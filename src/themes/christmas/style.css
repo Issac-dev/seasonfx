@@ -367,9 +367,9 @@
 .sfx-sleigh {
   position: absolute;
   z-index: 10;
-  top: 12%;
+  top: 2%;
   left: 0;
-  width: min(850px, 85vw);
+  width: min(620px, 62vw);
   pointer-events: none;
   animation: sfx-sleigh-flight 13s
     cubic-bezier(0.35, 0.05, 0.65, 0.95) 1.2s both;
@@ -438,3 +438,6 @@
     transform: scaleY(0.7);
   }
 }
+
+/* Snow remains atmospheric; no opaque snowbank over page content. */
+.sfx-snowbank { display:none !important; }

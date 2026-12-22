@@ -26,15 +26,15 @@ export function mount({ root, effects = all }) {
   art.draggable = false;
   root.appendChild(art);
 
-  const count = prefersReducedMotion() ? 3 : 12;
+  const count = prefersReducedMotion() ? 4 : 18;
   for (let index = 0; index < count; index++) {
     const effect = effects[index % effects.length];
     if (!effect) break;
     const piece = document.createElement("span");
     piece.className = `sfx-piece sfx-piece--${effect}`;
     piece.textContent = ["✦", "☾", "✧", "⌒", "·"][index % 5];
-    piece.style.setProperty("--x", `${(index * 37 + 7) % 96}%`);
-    piece.style.setProperty("--y", `${(index * 23 + 12) % 82}%`);
+    piece.style.setProperty("--x", `${index % 2 ? 92 + (index % 4) : 2 + (index % 4)}%`);
+    piece.style.setProperty("--y", `${(index * 17 + 5) % 78}%`);
     piece.style.setProperty("--delay", `${index * -1.35}s`);
     piece.style.setProperty("--size", `${12 + (index % 4) * 8}px`);
     root.appendChild(piece);

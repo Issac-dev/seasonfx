@@ -1,13 +1,30 @@
-﻿.sfx-uefa-champions-league { --sfx-theme:#78baff; }
-.sfx-uefa-champions-league .sfx-art { position:absolute; width:min(58vmin,520px); height:min(58vmin,520px); left:50%; top:50%; transform:translate(-50%,-50%); opacity:.22; filter:drop-shadow(0 0 30px rgba(120,186,255,.28)); animation:sfx-uefa-champions-league-halo 34s linear infinite; }
-.sfx-uefa-champions-league .sfx-piece { position:absolute; left:var(--x); top:var(--y); z-index:2; color:#78baff; font:500 var(--size)/1 system-ui,sans-serif; opacity:0; text-shadow:0 0 18px rgba(120,186,255,.28); animation:sfx-uefa-champions-league-float 13s cubic-bezier(.2,.65,.3,1) var(--delay) infinite; will-change:transform,opacity; }
-.sfx-uefa-champions-league .sfx-piece:nth-child(3n) { animation-name:sfx-uefa-champions-league-sway; animation-duration:17s; }
-.sfx-uefa-champions-league .sfx-piece:nth-child(4n) { filter:drop-shadow(0 0 8px rgba(120,186,255,.28)); }
-.sfx-uefa-champions-league .sfx-piece--fireworks, .sfx-uefa-champions-league .sfx-piece--rosette, .sfx-uefa-champions-league .sfx-piece--ballot, .sfx-uefa-champions-league .sfx-piece--orbit { font-size:calc(var(--size) * 1.5); }
-.sfx-uefa-champions-league.sfx-still .sfx-piece { animation:none; opacity:.66; }
-.sfx-uefa-champions-league.sfx-still .sfx-piece:nth-child(n+5) { display:none; }
-@keyframes sfx-uefa-champions-league-float { 0% { transform:translate3d(0,18px,0) rotate(-18deg) scale(.72); opacity:0; } 18%,72% { opacity:.78; } 100% { transform:translate3d(18px,-38px,0) rotate(22deg) scale(1.08); opacity:0; } }
-@keyframes sfx-uefa-champions-league-sway { 0%,100% { transform:translate3d(-12px,8px,0) rotate(-12deg); opacity:.18; } 50% { transform:translate3d(16px,-18px,0) rotate(14deg); opacity:.85; } }
-@keyframes sfx-uefa-champions-league-halo { to { transform:translate(-50%,-50%) rotate(360deg); } }
-@media (max-width:600px) { .sfx-uefa-champions-league .sfx-art { width:76vw; height:76vw; } }
-@media (prefers-reduced-motion:reduce) { .sfx-uefa-champions-league .sfx-art,.sfx-uefa-champions-league .sfx-piece { animation:none !important; } .sfx-uefa-champions-league .sfx-piece { opacity:.55; } }
+.sfx-uefa-champions-league{--sfx-accent:#80c4ff;--sfx-deep:#07152f;position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.sfx-uefa-champions-league *{box-sizing:border-box;pointer-events:none}
+.sfx-uefa-champions-league__art{position:absolute;left:50%;top:50%;width:min(58vmin,520px);height:min(58vmin,520px);object-fit:contain;transform:translate(-50%,-50%);opacity:.3;filter:drop-shadow(0 0 34px rgba(93,166,255,.28));animation:sfx-uefa-champions-league-art-turn 70s linear infinite}
+.sfx-uefa-champions-league__field{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,rgba(93,166,255,.28),transparent 58%);mask-image:linear-gradient(to bottom,transparent 0%,#000 12%,#000 88%,transparent 100%)}
+.sfx-uefa-champions-league__piece{position:absolute;left:var(--x);top:var(--y);display:block;color:#80c4ff;font:600 var(--size)/1 system-ui,sans-serif;opacity:0;text-shadow:0 0 18px rgba(93,166,255,.28);animation:sfx-uefa-champions-league-drift 13s ease-in-out var(--delay) infinite;will-change:transform,opacity;user-select:none}
+.sfx-uefa-champions-league__piece:nth-child(3n){animation-name:sfx-uefa-champions-league-twinkle;animation-duration:5.5s}
+.sfx-uefa-champions-league__piece:nth-child(4n){filter:drop-shadow(0 0 9px rgba(93,166,255,.28))}
+.sfx-uefa-champions-league__piece--orbit{font-size:clamp(36px,6vw,76px);color:#fff!important}.sfx-uefa-champions-league__piece--stars{color:#eaf6ff!important}.sfx-uefa-champions-league__piece--comet{color:#fff!important;text-shadow:0 0 24px rgba(93,166,255,.28)}.sfx-uefa-champions-league__piece--halo{font-size:clamp(42px,7vw,90px);color:#b5dcff!important}
+@keyframes sfx-uefa-champions-league-drift{0%{transform:translate3d(0,22px,0) rotate(-18deg) scale(.72);opacity:0}18%,72%{opacity:.78}100%{transform:translate3d(var(--drift),-48px,0) rotate(22deg) scale(1.12);opacity:0}}
+@keyframes sfx-uefa-champions-league-twinkle{0%,100%{transform:scale(.72) rotate(-12deg);opacity:.2}50%{transform:scale(1.18) rotate(14deg);opacity:.9}}
+@keyframes sfx-uefa-champions-league-art-turn{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.sfx-uefa-champions-league.sfx-still .sfx-uefa-champions-league__art,.sfx-uefa-champions-league.sfx-still .sfx-uefa-champions-league__piece{animation:none!important}
+.sfx-uefa-champions-league.sfx-still .sfx-uefa-champions-league__piece{opacity:.55}
+@media(max-width:600px){.sfx-uefa-champions-league__art{width:78vw;height:78vw}.sfx-uefa-champions-league__piece{font-size:calc(var(--size)*.82)}}
+@media(prefers-reduced-motion:reduce){.sfx-uefa-champions-league__art,.sfx-uefa-champions-league__piece{animation:none!important}.sfx-uefa-champions-league__piece{opacity:.5}}
+
+/* Ambient motion layer: slow parallax, orbit rings and soft light breathing. */
+.sfx-uefa-champions-league__art{animation:sfx-uefa-champions-league-art-float 11s ease-in-out infinite!important;transform-origin:center}
+.sfx-uefa-champions-league__field::before,.sfx-uefa-champions-league__field::after{content:"";position:absolute;left:50%;top:50%;width:min(78vmin,760px);aspect-ratio:1;border:1px solid color-mix(in srgb,var(--sfx-accent) 20%,transparent);border-radius:50%;transform:translate(-50%,-50%);opacity:.42;animation:sfx-uefa-champions-league-orbit 24s linear infinite}
+.sfx-uefa-champions-league__field::after{width:min(58vmin,560px);border-style:dashed;opacity:.25;animation-duration:34s;animation-direction:reverse}
+.sfx-uefa-champions-league__field{animation:sfx-uefa-champions-league-light 9s ease-in-out infinite alternate}
+.sfx-uefa-champions-league__piece:nth-child(5n+1){animation-name:sfx-uefa-champions-league-rise;animation-duration:16s}
+.sfx-uefa-champions-league__piece:nth-child(5n+2){animation-duration:9s}
+.sfx-uefa-champions-league__piece:nth-child(5n+4){animation-name:sfx-uefa-champions-league-spark;animation-duration:4.2s}
+@keyframes sfx-uefa-champions-league-art-float{0%,100%{transform:translate(-50%,-50%) scale(.97)}50%{transform:translate(-50%,calc(-50% - 13px)) scale(1.025)}}
+@keyframes sfx-uefa-champions-league-orbit{from{rotate:0deg;scale:.92}50%{scale:1.04}to{rotate:360deg;scale:.92}}
+@keyframes sfx-uefa-champions-league-light{from{filter:brightness(.92)}to{filter:brightness(1.12)}}
+@keyframes sfx-uefa-champions-league-rise{0%{transform:translate3d(0,26px,0) rotate(-25deg) scale(.7);opacity:0}20%,68%{opacity:.86}100%{transform:translate3d(var(--drift),-65px,0) rotate(28deg) scale(1.18);opacity:0}}
+@keyframes sfx-uefa-champions-league-spark{0%,100%{transform:scale(.55) rotate(0);opacity:.12}50%{transform:scale(1.45) rotate(38deg);opacity:.95}}
+@media(prefers-reduced-motion:reduce){.sfx-uefa-champions-league__field,.sfx-uefa-champions-league__field::before,.sfx-uefa-champions-league__field::after{animation:none!important}.sfx-uefa-champions-league__field::before,.sfx-uefa-champions-league__field::after{display:none}}
