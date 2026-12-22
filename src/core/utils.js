@@ -1,13 +1,10 @@
 
 export function createContainer(theme) {
   const container = document.createElement("div");
-
   container.id = `seasonfx-root-${theme}`;
   container.className = `sfx-${theme}`;
   container.dataset.seasonfxTheme = theme;
-
   container.setAttribute("aria-hidden", "true");
-
   Object.assign(container.style, {
     position: "fixed",
     inset: "0",
@@ -15,15 +12,12 @@ export function createContainer(theme) {
     height: "100%",
     overflow: "hidden",
     pointerEvents: "none",
-    zIndex: "999999",
-    isolation: "isolate"
+    zIndex: "20",
+    isolation: "isolate",
+    background: "transparent"
   });
-
   return container;
 }
-
 export function prefersReducedMotion() {
-  return window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches;
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }

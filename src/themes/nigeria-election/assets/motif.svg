@@ -1,1 +1,20 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420"><defs><filter id="s"><feDropShadow dx="0" dy="12" stdDeviation="12" flood-opacity=".2"/></filter></defs><g filter="url(#s)"><path d="M105 136h210l-18 190H123z" rx="12" fill="#16834b"/><path d="M105 136h210v36H105z" fill="#0d5e35"/><path d="M164 139h92l-10 15h-72z" fill="#10261d"/><rect x="155" y="65" width="110" height="144" rx="5" fill="#fffdf6" transform="rotate(-8 155 65)"/><path d="m190 126 22 21 41-48" fill="none" stroke="#16834b" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M165 170h91" stroke="#d7d2c3" stroke-width="5"/></g><path d="M93 334h234" stroke="#16834b" stroke-opacity=".35" stroke-width="3"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" fill="none">
+<defs>
+ <linearGradient id="g" x1="180" y1="120" x2="420" y2="490"><stop stop-color="#31bd78"/><stop offset="1" stop-color="#087b49"/></linearGradient>
+ <linearGradient id="p" x1="180" y1="100" x2="400" y2="370"><stop stop-color="#fff"/><stop offset="1" stop-color="#eaf7ef"/></linearGradient>
+ <filter id="s"><feDropShadow dx="0" dy="18" stdDeviation="15" flood-color="#073d27" flood-opacity=".2"/></filter>
+ <radialGradient id="r"><stop stop-color="#35c47b" stop-opacity=".25"/><stop offset="1" stop-color="#35c47b" stop-opacity="0"/></radialGradient>
+</defs>
+<circle cx="300" cy="300" r="285" fill="url(#r)"/>
+<g filter="url(#s)">
+ <path d="M135 250h330l-28 210H163l-28-210Z" fill="url(#g)"/>
+ <path d="M135 250h330v38H135z" fill="#075d38"/>
+ <path d="M190 246h220l-18 24H208l-18-24Z" fill="#123d2a"/>
+ <path d="M195 98h210v224H195z" rx="10" fill="url(#p)" transform="rotate(-5 300 210)"/>
+ <path d="m244 210 43 43 83-96" stroke="#159b59" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M240 292h120" stroke="#b5cfc0" stroke-width="8" stroke-linecap="round"/>
+</g>
+<circle cx="300" cy="170" r="150" stroke="#fff" stroke-opacity=".36" stroke-width="2" stroke-dasharray="4 12"/>
+<g fill="#159b59"><circle cx="105" cy="170" r="7"/><circle cx="490" cy="170" r="7"/><circle cx="112" cy="455" r="6"/><circle cx="488" cy="455" r="6"/></g>
+<g stroke="#b6f1ce" stroke-width="4" stroke-linecap="round"><path d="M100 110v36m-18-18h36M500 350v36m-18-18h36"/></g>
+</svg>
