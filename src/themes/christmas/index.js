@@ -9,7 +9,10 @@ export const all = [
   "corners",
   "lights",
   "particles",
-  "sleigh"
+  "sleigh",
+  "trees",
+  "snowman",
+  "presents"
 ];
 
 export const supportedEffects = all;
