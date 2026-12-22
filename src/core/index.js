@@ -3,7 +3,7 @@ import { readConfig } from "./config";
 import { mountThemes } from "./mount";
 import { destroy } from "./cleanup";
 
-const VERSION = "1.0.0";
+const VERSION = "1.1.0";
 
 const installationScript = document.currentScript;
 const config = readConfig(installationScript);
